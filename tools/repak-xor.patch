@@ -1,0 +1,38 @@
+diff --git a/repak/src/entry.rs b/repak/src/entry.rs
+index 57a5b48..cb25034 100644
+--- a/repak/src/entry.rs
++++ b/repak/src/entry.rs
+@@ -345,25 +345,19 @@ impl Entry {
+         Entry::read(reader, version)?;
+         #[cfg(any(feature = "compression", feature = "oodle"))]
+         let data_offset = reader.stream_position()?;
++        let encrypted = self.is_encrypted();
+         #[allow(unused_mut)]
+-        let mut data = reader.read_len(match self.is_encrypted() {
++        let mut data = reader.read_len(match encrypted {
+             true => align(self.compressed),
+             false => self.compressed,
+         } as usize)?;
+-        if self.is_encrypted() {
+-            #[cfg(not(feature = "encryption"))]
+-            return Err(super::Error::Encryption);
+-            #[cfg(feature = "encryption")]
+-            {
+-                let super::Key::Some(key) = key else {
+-                    return Err(super::Error::Encrypted);
+-                };
+-                use aes::cipher::BlockDecrypt;
+-                for block in data.chunks_mut(16) {
+-                    key.decrypt_block(aes::Block::from_mut_slice(block))
+-                }
+-                data.truncate(self.compressed as usize);
++        if encrypted {
++            // The 2018 Chinese PUBG Mobile build marks entries as encrypted but
++            // uses a single-byte XOR stream rather than UE4 AES.
++            for byte in data.iter_mut() {
++                *byte ^= 0x79;
+             }
++            data.truncate(self.compressed as usize);
+         }
+ 
+         #[cfg(feature = "compression")]

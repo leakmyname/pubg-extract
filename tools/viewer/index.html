@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刺激战场 0.3.2 · 海岛图 3D</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1116;color:#e6ebf2;font:13px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+#canvas-host{position:fixed;inset:0}
+#ui{position:fixed;top:12px;left:12px;z-index:5;background:#141a22e6;border:1px solid #333d4c;border-radius:8px;padding:12px 14px;width:270px;backdrop-filter:blur(6px)}
+#ui h1{font-size:14px;margin:0 0 8px}
+#ui label{display:block;margin:5px 0;color:#c3ccd8}
+#ui select,#ui button{width:100%;margin-top:4px;padding:6px 8px;background:#1e2733;color:#e6ebf2;border:1px solid #3a4657;border-radius:5px;cursor:pointer;font:inherit}
+#ui button:hover{background:#28344a}
+#status{margin-top:10px;color:#9fb0c4;font-size:12px;word-break:break-all}
+#loading{position:fixed;inset:0;z-index:10;background:#0d1116;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#bar{width:320px;height:6px;background:#1e2733;border-radius:3px;overflow:hidden}
+#bar div{height:100%;width:0;background:#e0b64a;transition:width .2s}
+#hint{position:fixed;right:12px;bottom:12px;z-index:5;color:#9aa8b8;font-size:12px;text-align:right;background:#141a22cc;padding:8px 10px;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="canvas-host"></div>
+<div id="ui">
+  <h1>绝地求生：刺激战场 0.3.2 — 海岛图</h1>
+  <label><input type="checkbox" id="toggle-proxies" checked> 烘焙建筑（LOD1）</label>
+  <label><input type="checkbox" id="toggle-objects"> 高精度小物件</label>
+  <label><input type="checkbox" id="toggle-terrain" checked> 地形</label>
+  <label><input type="checkbox" id="toggle-labels" checked> 地名标注</label>
+  <select id="jump-place"><option value="">跳转到地点…</option></select>
+  <button id="view-angle">斜视全图</button>
+  <button id="view-top">俯视全图</button>
+  <div id="status">初始化…</div>
+</div>
+<div id="hint">左键旋转 · 右键平移 · 滚轮缩放</div>
+<div id="loading"><div>正在载入海岛图…</div><div id="bar"><div id="progress"></div></div><div id="loadmsg" style="color:#9fb0c4"></div></div>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js"}}
+</script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
